@@ -1,7 +1,7 @@
 import {
   SHUTTLE_FEE,
   LODGING_NIGHTS,
-  LODGING_TOTAL,
+  lodgingTotal,
   clothesPacks,
   rateA,
   rateB,
@@ -41,7 +41,7 @@ export function clothesPrice(mode: Mode, tier: ClothesTier): number {
 /** 1인 숙박비 (100원 단위 올림). 총액 × (묵는 박수 ÷ 전체 박수) ÷ 숙박 인원 */
 export function lodgingPerPerson(people: number, nights: number): number {
   if (nights <= 0) return 0;
-  return ceil100((LODGING_TOTAL * nights) / LODGING_NIGHTS / people);
+  return ceil100((lodgingTotal(people) * nights) / LODGING_NIGHTS / people);
 }
 
 // ---------- 1일 기준 옵션 조합 ----------

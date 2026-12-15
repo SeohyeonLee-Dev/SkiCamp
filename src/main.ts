@@ -1,7 +1,7 @@
 import "./style.css";
 import {
   LODGING_NIGHTS,
-  LODGING_TOTAL,
+  lodgingTotal,
   PEOPLE_LIST,
   contact,
   SHUTTLE_FEE,
@@ -106,11 +106,11 @@ function scheduleHtml(): string {
     .join("");
 }
 
-/** 인원별 1인 숙박비. 선택한 박수 열을 굵게 표시한다. */
+/** 인원별 숙박 총액과 1인 숙박비. 선택한 박수 열을 굵게 표시한다. */
 function lodgingTableHtml(): string {
   return PEOPLE_LIST.map(
     (n) =>
-      `<tr><td>${n}인</td>${nightOptions
+      `<tr><td>${n}인</td><td class="dim">${won(lodgingTotal(n))}</td>${nightOptions
         .map((o) => `<td class="${o.nights === plan.nights ? "strong" : "dim"}">${won(lodgingPerPerson(n, o.nights))}</td>`)
         .join("")}</tr>`,
   ).join("");
@@ -213,9 +213,9 @@ function layout(): string {
       String(plan.nights),
     )}
     <div id="lodgingWrap">
-      <p class="lodging-total">숙박 총액 <b>${won(LODGING_TOTAL)}</b> <span class="hint">${LODGING_NIGHTS}박 · ${trip.lodging} · 인원과 무관</span></p>
+      <p class="lodging-total"><b>${trip.lodging}</b> <span class="hint">${LODGING_NIGHTS}박 · 인원에 따라 총액이 달라져요</span></p>
       <table>
-        <thead><tr><th>숙박 인원</th>${nightOptions
+        <thead><tr><th>숙박 인원</th><th>${LODGING_NIGHTS}박 총액</th>${nightOptions
           .map((o) => `<th>${o.label} 1인</th>`)
           .join("")}</tr></thead>
         <tbody id="lodgingRows"></tbody>

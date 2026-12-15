@@ -108,8 +108,16 @@ export type ClothesPackId = (typeof clothesPacks)[number]["id"];
 // ---------- 숙박 ----------
 export const PEOPLE_LIST = [6, 7, 8, 9, 10] as const;
 
-/** 숙박 총액: 아이원 리조트 평창 2박 3일(1/29~1/31) 전체. 인원과 무관하게 고정. */
-export const LODGING_TOTAL = 529000;
+/**
+ * 숙박 총액: 아이원 리조트 평창 2박 3일(1/29~1/31) 전체. 인원에 따라 달라진다.
+ * 6인 529,000원 / 7인 +40,000원 / 8~10인 +80,000원
+ */
+export function lodgingTotal(people: number): number {
+  const BASE = 529000;
+  if (people <= 6) return BASE;
+  if (people === 7) return BASE + 40000;
+  return BASE + 80000;
+}
 export const LODGING_NIGHTS = 2;
 
 /** 숙박 선택지. 1인 숙박비 = 총액 × (묵는 박수 ÷ 2) ÷ 인원 */
