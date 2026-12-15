@@ -1,0 +1,11 @@
+# 의존성 (npm install 로 다시 받는다)
+node_modules/
+
+# 정리하면서 옮겨 둔 옛 파일 (Lambda 배포용, 1/23 페이지 등). 저장소에는 올리지 않는다
+_archive/
+
+# 임시 파일
+shots/
+*.log
+.DS_Store
+Thumbs.db

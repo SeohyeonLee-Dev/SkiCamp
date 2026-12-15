@@ -1,0 +1,247 @@
+@import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
+
+/* 흰 바탕 + 검정 글씨. 색은 파랑 한 가지(--blue: 제목·선택·선입금)와 날짜 점에만 쓴다. */
+:root {
+  --text: #1d1d1f; /* 순수 검정(#000) 대신 부드러운 잉크 톤 */
+  --sub: #86868b;
+  --hair: 0.5px; /* 선 두께. 2배 이상 화면(대부분의 폰)에서는 1물리 픽셀로 그려진다 */
+  --line: #ececee;
+  --line-strong: #d4d4da; /* 버튼 테두리: 붙어 있어도 경계가 보이도록 조금 진하게 */
+  --soft: #f5f5f7;
+  --blue: #2f6df6; /* 파랑은 이 한 색으로 통일 (5-1 선입금 금액 색) */
+  --panel: #f4f5fa; /* 아주 옅은 화이트 블루그레이: 선택된 칸의 배경과 5 정산 박스가 함께 쓴다 */
+  --red: #e5484d; /* 일요일 점 */
+  --ok: #15803d;
+}
+
+/* 날짜 점 색: 달력의 휴일 표시와 같게 (평일 검정 / 토 파랑 / 일 빨강) */
+.d-fri, .d-mon { --c: var(--text); }
+.d-sat { --c: var(--blue); }
+.d-sun { --c: var(--red); }
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--text);
+  font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+    "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  letter-spacing: -0.01em;
+  font-feature-settings: "tnum";
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+.page { max-width: 560px; margin: 0 auto; padding: 24px 20px 80px; }
+
+/* 상단 바 + 메뉴 */
+.topbar { position: sticky; top: 0; z-index: 20; background: rgba(255, 255, 255, .94); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: var(--hair) solid var(--line); }
+.topbar-in { max-width: 560px; margin: 0 auto; padding: 0 20px; height: 52px; display: flex; align-items: center; justify-content: space-between; }
+.topbar-title { font-size: 13px; font-weight: 600; letter-spacing: .06em; color: var(--sub); }
+.menu-btn {
+  display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px;
+  border: var(--hair) solid var(--line-strong); background: #fff; color: var(--text);
+  font: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
+}
+.menu-btn[aria-expanded="true"] { background: var(--panel); border-color: var(--panel); color: var(--text); }
+.menu-btn:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+.menu-panel { position: absolute; left: 0; right: 0; top: 100%; background: #fff; border-bottom: var(--hair) solid var(--line); box-shadow: 0 12px 24px rgba(29, 29, 31, .06); }
+.menu-list { max-width: 560px; margin: 0 auto; padding: 4px 20px 12px; list-style: none; }
+.menu-item {
+  display: flex; align-items: center; gap: 10px; padding: 14px 0; border-bottom: var(--hair) solid var(--line);
+  color: var(--text); font-size: 15px; font-weight: 500; text-decoration: none;
+}
+a.menu-item:active { background: var(--soft); }
+.menu-gap { margin-top: 10px; }
+.menu-list li:last-child .menu-item { border-bottom: none; }
+.menu-ico { width: 20px; height: 20px; flex: none; }
+.menu-val { margin-left: auto; font-size: 14px; font-weight: 400; color: var(--sub); }
+.menu-item.static { cursor: default; user-select: text; }
+a { color: var(--text); }
+
+/* 헤더 */
+.back { font-size: 13px; color: var(--sub); text-decoration: none; }
+h1 { margin: 16px 0 0; font-size: 26px; font-weight: 800; letter-spacing: 0.02em; line-height: 1.25; }
+.period { margin: 4px 0 0; font-size: 14px; color: var(--sub); }
+
+/* 큰 섹션: 위쪽 아주 얇은 실선 하나로 구분한다. 제목은 배경 없이 글자색(--blue)으로만 강조 */
+section { margin-top: 40px; padding-top: 26px; border-top: var(--hair) solid var(--line-strong); scroll-margin-top: 68px; } /* scroll-margin: 고정 상단 바에 가리지 않게 */
+#sec-schedule { margin-top: 32px; }
+h2 { margin: 0; padding: 0 0 16px; color: var(--blue); font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
+h2 .hint { color: var(--sub); }
+.hint { font-size: 12px; font-weight: 400; color: var(--sub); }
+p.hint { margin: 6px 0 0; }
+.footnote { margin: 12px 0 0; font-size: 12px; color: var(--sub); }
+
+/* 날짜 표시: 색 점 + 날짜 */
+.dlabel { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700; }
+.dlabel::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--c); }
+
+/* 일정 */
+.day { padding: 14px 0; border-bottom: var(--hair) solid var(--line); }
+.day:first-of-type { padding-top: 0; }
+.day-head { margin-bottom: 4px; }
+.items { list-style: none; margin: 0; padding: 0; }
+.items li { display: grid; grid-template-columns: 44px 1fr; gap: 6px; font-size: 14px; }
+.items time { color: var(--sub); }
+.notice { margin: 14px 0 0; font-size: 14px; }
+
+/* 대주제(1 숙박 · 2 셔틀 · 3 스키 · 4 선택 내역 · 5 정산): 배경 없이, 위쪽에 더 연한 실선 하나.
+   번호는 강조색, 제목은 검정. 정산(5)만 제목도 강조색으로 둔다. */
+.cat { margin-bottom: 28px; }
+.cat:last-of-type { margin-bottom: 0; }
+.cat-head { display: flex; align-items: baseline; gap: 8px; margin: 0; padding: 16px 0 14px; border-top: var(--hair) solid var(--line); }
+.cat-no { font-size: 14px; font-weight: 800; color: var(--blue); }
+.cat-title { margin: 0; font-size: 16px; font-weight: 700; }
+#settleCat > .cat-head .cat-title { color: var(--blue); }
+
+/* 5 정산: 제목부터 맨 아래 안내 문구까지 하나의 사각형 박스. 테두리 없이 연한 배경만 깐다.
+   (맨 위 구분선은 박스 가장자리와 겹치므로 뺀다) */
+#settleCat { padding: 20px 18px 18px; background: var(--panel); }
+#settleCat > .cat-head { padding-top: 0; border-top: none; }
+#settleCat .prow, #settleCat .lines li { border-bottom-color: var(--line-strong); } /* 배경 위에서도 선이 보이도록 */
+
+.subcat { margin-top: 22px; }
+.cat-head + .subcat { margin-top: 0; }
+.sub-head { display: flex; align-items: baseline; gap: 6px; margin-bottom: 10px; }
+.sub-no { font-size: 12px; color: var(--sub); }
+.sub-title { font-size: 14px; font-weight: 600; }
+
+/* 날짜별 선택: 날짜를 위에, 버튼을 아래에 (모바일에서 버튼 폭 확보) */
+.daterow { margin-bottom: 14px; }
+.daterow .dlabel { display: flex; margin-bottom: 6px; font-size: 13px; }
+.panel { margin-top: 14px; }
+
+/* 선택 버튼 */
+/* 나란히 놓인 버튼은 간격 없이 붙이고, 맞닿는 테두리는 한 줄만 보이게 한다 */
+.seg-group { position: relative; display: grid; gap: 0; }
+/* 선택 표시: 칸 뒤에 깔린 연한 배경 하나가 선택된 칸으로 미끄러지듯 이동한다 (위치는 main.ts 가 정한다) */
+.seg-ind {
+  position: absolute; top: 0; bottom: 0; left: 0; width: 0; z-index: 0; pointer-events: none;
+  background: var(--panel);
+  transition: transform .16s cubic-bezier(.3, .7, .2, 1), width .16s cubic-bezier(.3, .7, .2, 1);
+}
+.seg-ind.no-anim { transition: none; }
+@media (prefers-reduced-motion: reduce) { .seg-ind { transition: none; } }
+/* 모든 칸의 너비를 같게: minmax(0, 1fr) 은 글자 길이와 상관없이 균등 분할한다 */
+.seg-group.c2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.seg-group.c3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.seg-group.c4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.seg-group.c5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.seg { position: relative; z-index: 1; display: flex; } /* 한 줄의 칸은 가장 큰 칸 높이로 맞춰진다 */
+.seg-group.w160 { max-width: 160px; margin-bottom: 14px; }
+.seg-group.w240 { max-width: 260px; margin-bottom: 14px; }
+.seg input { position: absolute; opacity: 0; pointer-events: none; }
+/* 버튼에는 테두리가 없다. 칸 사이는 칸 높이보다 짧은 회색 선분 하나(세로 중앙)로만 나누고,
+   선택된 칸만 색을 채운다. 선택된 칸에 닿는 선분은 숨긴다. */
+.seg + .seg::before {
+  content: ""; position: absolute; left: 0; top: 15%; bottom: 15%;
+  width: var(--hair); background: var(--line-strong);
+}
+.seg span {
+  flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  min-height: 48px; /* 모든 버튼 묶음의 칸 높이를 같게 */
+  padding: 6px 2px; background: transparent;
+  font-size: 13px; font-weight: 500; line-height: 1.35; text-align: center; cursor: pointer;
+  word-break: keep-all; transition: background .12s, color .12s;
+}
+.seg small { font-size: 11px; line-height: 1.35; color: var(--sub); font-weight: 400; }
+.seg input:checked + span { font-weight: 600; } /* 배경은 .seg-ind 가 그린다. 글자색은 그대로(검정), 굵게만 */
+.seg input:disabled + span { opacity: .4; cursor: not-allowed; }
+.seg input:focus-visible + span { outline: 2px solid var(--text); outline-offset: -2px; }
+
+/* 표 */
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { padding: 9px 2px; text-align: right; border-bottom: var(--hair) solid var(--line); }
+th:first-child, td:first-child { text-align: left; }
+th { font-size: 12px; font-weight: 500; color: var(--sub); line-height: 1.3; }
+th.center { text-align: center; }
+td.strong { font-weight: 700; }
+td.dim { color: var(--sub); }
+.lodging-total { margin: 16px 0 6px; font-size: 14px; }
+.tag-pre { color: var(--blue); font-weight: 600; }
+
+.table-scroll { overflow-x: auto; }
+table.combo { font-size: 13px; }
+/* 이 섹션만 위·아래 실선: ① 주말/주중 토글 아래 긴 선(.cmp-bar), ② 표 머리글(index 행) 아래 선 */
+/* 버튼 아래 여백 0: 선이 버튼 바로 밑에 붙고, 표 머리글도 그 선 바로 밑에서 시작한다 */
+.cmp-bar { margin: 0; padding: 0; border-bottom: var(--hair) solid var(--line-strong); }
+.cmp-bar .seg-group { margin: 0; }
+.table-scroll { margin: 0; }
+/* 머리글(index 행)은 가로·세로 모두 가운데 정렬. 위아래 안쪽 여백을 같게 해서 글자가 띠 한가운데 오게 한다 */
+table.combo thead th { padding: 6px 2px; border-bottom: none; text-align: center; vertical-align: middle; }
+/* 머리글 아래 선은 열 전체에 이어지게: 두 줄에 걸친 칸(옵션, ①)과 둘째 줄 칸(셔틀비 별도/포함)에만 준다 */
+table.combo thead tr:first-child th[rowspan],
+table.combo thead tr:nth-child(2) th { border-bottom: var(--hair) solid var(--line-strong); }
+table.combo tr.grp td { padding: 16px 2px 4px; border-bottom: none; font-size: 12px; font-weight: 700; color: var(--sub); }
+table.combo td.opt { padding-left: 8px; }
+table.combo td.best { color: var(--ok); font-weight: 700; }
+
+/* 미리 입금 안내 */
+.prepay { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 18px; font-size: 14px; }
+.prepay p { margin: 0; }
+.prepay-tag {
+  flex: none; margin-top: 2px; padding: 1px 7px;
+  background: var(--blue); color: #fff; font-size: 11px; font-weight: 700;
+}
+
+/* 정산: 인원별 선입금 / 현장 결제 */
+.plist-head { display: flex; justify-content: space-between; padding-bottom: 6px; border-bottom: var(--hair) solid var(--text); font-size: 12px; color: var(--sub); }
+.prow { display: flex; justify-content: space-between; align-items: baseline; padding: 12px 0; border-bottom: var(--hair) solid var(--line); }
+.p-n { font-size: 15px; font-weight: 600; }
+.p-big { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
+#prepaid .p-big { color: var(--blue); } /* 5-1 선입금 금액만 강조색. 5-2 는 기본 글자색 */
+#settleCat .subcat + .subcat { margin-top: 28px; }
+
+/* 이미지로 저장할 때만 보이는 선택 항목 요약(작은 글씨). 화면에서는 숨긴다 */
+.capture-only { display: none; }
+.cap-sum { margin: 0 0 16px; font-size: 12px; line-height: 1.5; }
+.cap-sum div { display: flex; gap: 10px; }
+.cap-sum dt { flex: none; width: 40px; color: var(--sub); }
+.cap-sum dd { margin: 0; color: var(--text); }
+
+/* 신청하기: 메뉴 맨 아래 항목 + 페이지 맨 아래 버튼 */
+.menu-apply { color: var(--blue); font-weight: 700; }
+.menu-apply .menu-val { color: var(--blue); }
+.apply-row { margin-top: 36px; }
+.apply-btn {
+  display: flex; align-items: center; justify-content: center; width: 100%; min-height: 52px;
+  background: var(--blue); color: #fff; font-size: 16px; font-weight: 700; text-decoration: none;
+}
+.apply-btn:active { opacity: .85; }
+.apply-btn:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+
+/* 정산 박스 아래 저장 버튼 */
+.save-row { margin-top: 10px; }
+.save-btn {
+  display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 48px;
+  border: 0; background: var(--blue); color: #fff; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer;
+}
+.save-btn:disabled { opacity: .55; cursor: progress; }
+.save-btn:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+.save-row .hint { min-height: 1.2em; }
+
+.vs-diff { margin: 16px 0 0; font-size: 13px; }
+.mini { margin: 28px 0 4px; font-size: 13px; font-weight: 700; }
+
+.lines { list-style: none; margin: 0; padding: 0; }
+.lines li { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: var(--hair) solid var(--line); font-size: 14px; }
+.lines .name { font-weight: 500; }
+.lines .note { display: block; font-size: 12px; color: var(--sub); }
+.lines .amt { white-space: nowrap; font-weight: 600; }
+.lines li.total { border-bottom: none; font-weight: 700; }
+.lines li.empty { color: var(--sub); border-bottom: none; }
+
+@media (max-width: 400px) {
+  .page { padding: 24px 16px 64px; }
+  .seg span { font-size: 12px; }
+  .p-big { font-size: 18px; }
+}
