@@ -1,9 +1,9 @@
-# skicamp.github.io
+# SkiCamp
 내가 가고 싶어서 만든 스키 캠프 가격 계산기
 
 **YONGPYONG SKI CAMP** · 1/29(금) ~ 1/31(일) 2박 3일 · 일정 안내와 1인당 비용 계산기
 
-- 페이지: https://seohyeonlee-dev.github.io/skicamp.github.io/
+- 페이지: https://seohyeonlee-dev.github.io/SkiCamp/
 
 ## 폴더 구조
 
